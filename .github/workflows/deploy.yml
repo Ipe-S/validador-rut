@@ -19,6 +19,8 @@ name: Deploy
 on:
   push:
     tags: ["v*"]
+    # TEMPORAL: probar el pipeline en su propia rama antes de fusionarlo (se quita después)
+    branches: ["feature/deploy-blue-green"]
   workflow_dispatch:
     inputs:
       simular_falla:
