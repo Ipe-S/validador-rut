@@ -1,5 +1,6 @@
 package cl.iplacex.validadorrut.api;
 
+import cl.iplacex.validadorrut.simulacion.SimuladorFalla;
 import cl.iplacex.validadorrut.validacion.ResultadoValidacion;
 import cl.iplacex.validadorrut.validacion.ValidadorRut;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,9 +17,11 @@ import org.springframework.web.bind.annotation.RestController;
 public class RutController {
 
     private final ValidadorRut validador;
+    private final SimuladorFalla simulador;
 
-    public RutController(ValidadorRut validador) {
+    public RutController(ValidadorRut validador, SimuladorFalla simulador) {
         this.validador = validador;
+        this.simulador = simulador;
     }
 
     /**
@@ -27,6 +30,11 @@ public class RutController {
      */
     @GetMapping("/{rut}")
     public ResultadoValidacion validar(@PathVariable String rut) {
-        return validador.validar(rut);
+        ResultadoValidacion resultado = validador.validar(rut);
+        if (simulador.alterarValidacion() && resultado.valido()) {
+            // Solo en la demo del gate de aceptación (SIMULAR_FALLA=aceptacion).
+            return new ResultadoValidacion(resultado.rut(), false, ResultadoValidacion.MENSAJE_DV_INCORRECTO);
+        }
+        return resultado;
     }
 }

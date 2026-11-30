@@ -1,5 +1,6 @@
 package cl.iplacex.validadorrut.api;
 
+import cl.iplacex.validadorrut.simulacion.SimuladorFalla;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import org.springframework.beans.factory.annotation.Value;
@@ -17,15 +18,22 @@ public class SaludController {
 
     private final String version;
     private final String color;
+    private final SimuladorFalla simulador;
 
     public SaludController(@Value("${app.version}") String version,
-                           @Value("${app.color}") String color) {
+                           @Value("${app.color}") String color,
+                           SimuladorFalla simulador) {
         this.version = version;
         this.color = color;
+        this.simulador = simulador;
     }
 
     @GetMapping("/api/health")
     public ResponseEntity<Map<String, String>> salud() {
+        if (simulador.saludDegradada()) {
+            // Solo en la demo de rollback (SIMULAR_FALLA=degradacion).
+            return respuesta(HttpStatus.SERVICE_UNAVAILABLE, "DOWN");
+        }
         return respuesta(HttpStatus.OK, "UP");
     }
 
