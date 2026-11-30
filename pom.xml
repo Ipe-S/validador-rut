@@ -32,6 +32,10 @@
 
         <!-- Cobertura mínima exigida al paquete de validación (ver regla de JaCoCo) -->
         <cobertura.minima>0.80</cobertura.minima>
+
+        <!-- Permite saltar SOLO las unitarias (-DskipUTs=true). El CI lo usa en el job de
+             integración para no repetir lo que ya corrió el job anterior. -->
+        <skipUTs>false</skipUTs>
     </properties>
 
     <!-- Cucumber no lo administra Spring Boot: se importa su BOM con versión fija -->
@@ -105,6 +109,7 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
+                    <skipTests>${skipUTs}</skipTests>
                     <includes>
                         <include>**/*Test.java</include>
                     </includes>
