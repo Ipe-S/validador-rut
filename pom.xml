@@ -13,7 +13,7 @@
 
     <groupId>cl.iplacex.automatizacion</groupId>
     <artifactId>validador-rut</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
     <name>validador-rut</name>
     <description>Validador de RUT chileno - Examen Final Automatización de Pruebas</description>
 
