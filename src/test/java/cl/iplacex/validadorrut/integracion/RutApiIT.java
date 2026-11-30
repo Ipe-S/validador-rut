@@ -16,7 +16,9 @@ import org.springframework.boot.test.web.server.LocalServerPort;
  * por HTTP real con REST Assured. Prueban que controlador, validador y manejo de errores
  * funcionan juntos. Las ejecuta Failsafe en la fase "verify" (sufijo IT).
  */
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+// La falla simulada se fija en "ninguna": ninguna variable del ambiente debe alterar estas pruebas
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
+        properties = "app.simular-falla=ninguna")
 @DisplayName("API /api/rut (integración)")
 class RutApiIT {
 
