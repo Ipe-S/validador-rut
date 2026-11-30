@@ -1,7 +1,7 @@
 # validador-rut
 
 [![CI](https://github.com/Ipe-S/validador-rut/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/Ipe-S/validador-rut/actions/workflows/ci.yml)
-[![Deploy](https://github.com/Ipe-S/validador-rut/actions/workflows/deploy.yml/badge.svg)](https://github.com/Ipe-S/validador-rut/actions/workflows/deploy.yml)
+[![Deploy](https://github.com/Ipe-S/validador-rut/actions/workflows/deploy.yml/badge.svg?event=push)](https://github.com/Ipe-S/validador-rut/actions/workflows/deploy.yml)
 ![Java 17](https://img.shields.io/badge/Java-17-blue)
 ![Versión](https://img.shields.io/github/v/tag/Ipe-S/validador-rut?label=versi%C3%B3n)
 
