@@ -1,0 +1,31 @@
+# --- Maven: todo lo que genera la build se puede reconstruir ---
+target/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+
+# --- Reportes de pruebas generados fuera de target ---
+reports/
+*.log
+
+# --- IDEs (cada uno usa el suyo, no se versiona) ---
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+.apt_generated/
+bin/
+
+# --- Secretos y configuración local: nunca al repositorio ---
+.env
+*.env.local
+
+# --- Estado local del ambiente Blue-Green ---
+deploy/.previous_color
+
+# --- Sistema operativo ---
+.DS_Store
+Thumbs.db
