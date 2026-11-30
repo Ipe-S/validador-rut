@@ -34,8 +34,11 @@
         <cobertura.minima>0.80</cobertura.minima>
 
         <!-- Permite saltar SOLO las unitarias (-DskipUTs=true). El CI lo usa en el job de
-             integración para no repetir lo que ya corrió el job anterior. -->
-        <skipUTs>false</skipUTs>
+             integración para no repetir lo que ya corrió el job anterior.
+             Hereda de skipTests para que "-DskipTests" siga saltando todo, como en cualquier
+             proyecto Maven (si no, la configuración explícita de Surefire lo ignora). -->
+        <skipTests>false</skipTests>
+        <skipUTs>${skipTests}</skipUTs>
     </properties>
 
     <!-- Cucumber no lo administra Spring Boot: se importa su BOM con versión fija -->
