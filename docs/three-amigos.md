@@ -61,4 +61,4 @@ Todos los criterios están automatizados en `src/test/resources/features/validac
 
 ## Pendientes
 
-- Aceptar espacios en medio del RUT → candidato a hotfix.
+- ~~Aceptar espacios en medio del RUT~~ → **resuelto en el hotfix 1.0.1** (se agregó el ejemplo `12 345 678-5` al esquema).

@@ -54,12 +54,15 @@ public class ValidadorRut {
         return (char) ('0' + resto);
     }
 
-    /** Quita espacios en los extremos, puntos y guion, y pasa la "k" a mayúscula. */
+    /**
+     * Quita todos los espacios (también los de en medio, típicos al copiar desde un PDF),
+     * puntos y guion, y pasa la "k" a mayúscula.
+     */
     private String normalizar(String entrada) {
         if (entrada == null) {
             return "";
         }
-        return entrada.strip()
+        return entrada.replaceAll("\\s+", "")
                 .replace(".", "")
                 .replace("-", "")
                 .toUpperCase();
