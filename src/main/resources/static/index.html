@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Validador de RUT</title>
+    <!-- Página mínima a propósito: existe para que Selenium pruebe un flujo real de usuario.
+         Los id (rut, validar, resultado) son estables y no se deben cambiar sin ajustar el Page Object. -->
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 28rem; margin: 3rem auto; padding: 0 1rem; color: #1f2933; }
+        h1 { font-size: 1.4rem; }
+        label { display: block; margin-bottom: .4rem; }
+        input { width: 100%; padding: .55rem; font-size: 1rem; box-sizing: border-box; }
+        button { margin-top: .8rem; padding: .55rem 1.2rem; font-size: 1rem; cursor: pointer; }
+        #resultado { margin-top: 1.2rem; font-weight: bold; min-height: 1.4em; }
+        .ok { color: #1b7f3b; }
+        .error { color: #b42318; }
+    </style>
+</head>
+<body>
+<h1>Validador de RUT</h1>
+
+<form id="formulario">
+    <label for="rut">RUT (con o sin puntos y guion)</label>
+    <input id="rut" name="rut" placeholder="12.345.678-5" autocomplete="off" required>
+    <button id="validar" type="submit">Validar</button>
+</form>
+
+<p id="resultado" role="status" aria-live="polite"></p>
+
+<script>
+    // Llama a la API sin recargar la página y muestra el mensaje que devuelve.
+    document.getElementById('formulario').addEventListener('submit', async (evento) => {
+        evento.preventDefault();
+        const rut = document.getElementById('rut').value.trim();
+        const resultado = document.getElementById('resultado');
+        resultado.textContent = '';
+        resultado.className = '';
+
+        try {
+            const respuesta = await fetch('/api/rut/' + encodeURIComponent(rut));
+            const datos = await respuesta.json();
+            resultado.textContent = datos.mensaje;
+            resultado.className = respuesta.ok && datos.valido ? 'ok' : 'error';
+        } catch (e) {
+            resultado.textContent = 'No fue posible validar en este momento';
+            resultado.className = 'error';
+        }
+    });
+</script>
+</body>
+</html>
