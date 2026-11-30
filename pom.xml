@@ -187,4 +187,36 @@
             </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <!-- ACCEPTANCE TESTS (BDD + Selenium) contra un ambiente YA levantado.
+             Uso: ./mvnw -Pacceptance verify -Dbase.url=http://localhost:8080
+             En el deployment pipeline base.url apunta a la ranura nueva (green). -->
+        <profile>
+            <id>acceptance</id>
+            <properties>
+                <base.url>http://localhost:8080</base.url>
+                <!-- Las unitarias y la cobertura ya se revisaron en el CI -->
+                <skipUTs>true</skipUTs>
+                <jacoco.skip>true</jacoco.skip>
+            </properties>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-failsafe-plugin</artifactId>
+                        <configuration>
+                            <!-- Solo la suite de Cucumber (no las *IT de integración) -->
+                            <includes combine.self="override">
+                                <include>**/AceptacionSuite.java</include>
+                            </includes>
+                            <systemPropertyVariables>
+                                <base.url>${base.url}</base.url>
+                            </systemPropertyVariables>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>
