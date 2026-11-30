@@ -17,7 +17,7 @@ import org.springframework.boot.test.web.server.LocalServerPort;
  * Se fija el color "blue" para comprobar que la configuración por variable llega a la respuesta.
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
-        properties = "app.color=blue")
+        properties = {"app.color=blue", "app.simular-falla=ninguna"})
 @DisplayName("API /api/health (integración)")
 class SaludApiIT {
 

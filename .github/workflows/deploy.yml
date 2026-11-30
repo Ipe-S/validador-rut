@@ -38,7 +38,10 @@ permissions:
 
 env:
   MAVEN_ARGS: -B --no-transfer-progress
-  SIMULAR_FALLA: ${{ inputs.simular_falla || 'ninguna' }}
+  # OJO: no se llama SIMULAR_FALLA a propósito. Esa es la variable que lee la app, y si
+  # estuviera definida para todo el workflow se colaría en las pruebas del job Build.
+  # Se pasa explícitamente SOLO a la ranura green (paso 2).
+  FALLA_SIMULADA: ${{ inputs.simular_falla || 'ninguna' }}
   # Ventanas de tiempo (ver tarea 6.5): la degradación simulada aparece a los
   # DEGRADAR_TRAS segundos de arrancar green, después del gate y del switch.
   DEGRADAR_TRAS: "90"
@@ -140,7 +143,7 @@ jobs:
           scripts/deploy.sh blue "$ESTABLE"
 
       - name: "2. Desplegar green con la versión nueva (sin tráfico)"
-        run: scripts/deploy.sh green "$IMAGEN_NUEVA" "$SIMULAR_FALLA"
+        run: scripts/deploy.sh green "$IMAGEN_NUEVA" "$FALLA_SIMULADA"
 
       - name: "3. Smoke test contra green"
         run: scripts/smoke.sh green
@@ -212,7 +215,7 @@ jobs:
             "run": "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}",
             "imagen_blue": "${IMAGEN_BLUE_USADA:-}",
             "imagen_green": "$IMAGEN_NUEVA",
-            "simular_falla": "$SIMULAR_FALLA",
+            "simular_falla": "$FALLA_SIMULADA",
             "acceptance_gate": "${{ steps.aceptacion.outcome }}",
             "switch": "${{ steps.switch.outcome }}",
             "monitoreo": "${{ steps.monitoreo.outcome }}",
