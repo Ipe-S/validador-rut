@@ -23,9 +23,12 @@ bin/
 .env
 *.env.local
 
-# --- Estado local del ambiente Blue-Green ---
+# --- Estado local del ambiente Blue-Green (lo escriben los scripts) ---
 deploy/.previous_color
+deploy/nginx/activo/active.conf
+deploy/deploy-log.json
 
 # --- Sistema operativo ---
 .DS_Store
 Thumbs.db
+deploy/fallida-*.log

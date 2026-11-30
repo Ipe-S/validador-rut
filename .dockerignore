@@ -1,0 +1,11 @@
+# Solo se envía al build lo necesario: menos contexto = build más rápido y sin secretos
+target/
+.git/
+.github/
+docs/
+deploy/
+scripts/
+*.md
+.idea/
+.vscode/
+.env

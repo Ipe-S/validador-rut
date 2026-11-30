@@ -1,0 +1,42 @@
+# =============================================================================
+# Ambiente de prueba Blue-Green (Actividad 3)
+#
+#   usuarios ──► proxy (Nginx :8080) ──► app-blue  (:8081)   ← versión estable
+#                                    └─► app-green (:8082)   ← versión nueva
+#
+# El proxy manda el 100 % del tráfico a UNA sola ranura (la "activa"), definida en
+# nginx/activo/active.conf. Cambiar de ranura = reescribir ese archivo + recargar
+# Nginx (scripts/switch.sh). Sin downtime y con rollback inmediato.
+#
+# Las imágenes y la falla simulada vienen de deploy/.env (lo escribe scripts/deploy.sh).
+# =============================================================================
+name: validador-rut
+
+services:
+  app-blue:
+    image: ${IMAGEN_BLUE:-validador-rut:local}
+    environment:
+      APP_COLOR: blue
+      SIMULAR_FALLA: ${SIMULAR_FALLA_BLUE:-ninguna}
+      SIMULAR_FALLA_TRAS_SEGUNDOS: ${SIMULAR_FALLA_TRAS_SEGUNDOS:-90}
+    ports:
+      - "${PUERTO_BLUE:-8081}:8080"
+
+  app-green:
+    image: ${IMAGEN_GREEN:-validador-rut:local}
+    environment:
+      APP_COLOR: green
+      SIMULAR_FALLA: ${SIMULAR_FALLA_GREEN:-ninguna}
+      SIMULAR_FALLA_TRAS_SEGUNDOS: ${SIMULAR_FALLA_TRAS_SEGUNDOS:-90}
+    ports:
+      - "${PUERTO_GREEN:-8082}:8080"
+
+  proxy:
+    image: nginx:1.27-alpine
+    ports:
+      - "${PUERTO_PROXY:-8080}:80"
+    volumes:
+      # Se monta la CARPETA (no el archivo): si se montara el archivo suelto, al
+      # reescribirlo desde el host el contenedor podría seguir viendo la versión vieja.
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./nginx/activo:/etc/nginx/activo:ro
