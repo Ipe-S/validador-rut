@@ -52,4 +52,11 @@ class FormatoRutTest {
         assertThat(resultado.valido()).isTrue();
         assertThat(resultado.rut()).isEqualTo("12345678-5");
     }
+
+    @ParameterizedTest(name = "[{index}] espacios en medio: \"{0}\"")
+    @ValueSource(strings = {"12 345 678-5", "12.345.678 - 5", "12345678 5", "10 000 013 k"})
+    @DisplayName("Hotfix 1.0.1: espacios en medio del RUT se ignoran (copiado desde PDF)")
+    void espaciosEnMedio(String entrada) {
+        assertThat(validador.validar(entrada).valido()).isTrue();
+    }
 }

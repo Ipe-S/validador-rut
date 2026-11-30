@@ -25,6 +25,7 @@ Característica: Validación de RUT chileno
       | 123456785    | sí     | RUT válido                    |
       | 10.000.013-k | sí     | RUT válido                    |
       | 1.000.005-K  | sí     | RUT válido                    |
+      | 12 345 678-5 | sí     | RUT válido                    |
       | 12.345.678-9 | no     | Dígito verificador incorrecto |
       | 12.345.678-K | no     | Dígito verificador incorrecto |
 
